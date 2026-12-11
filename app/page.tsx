@@ -17,6 +17,7 @@ export default function SigmaEmbedApp() {
     embedPath: "",
     embedSecret:
       "",
+    clientId: "",
     email: "luis@aeroflowinc.com",
     externalUserId: "1",
     externalUserTeam: "Aeroflow_Intranet_Team",
@@ -42,11 +43,10 @@ export default function SigmaEmbedApp() {
 
     try {
       const result = await generateEmbedUrl(formData)
-      if (result.error) {
-        setError(result.error)
-      } else {
-        // Redirect to the URL display page with the generated URL
+      if (result.url) {
         router.push(`/url?generated=${encodeURIComponent(result.url)}`)
+      } else {
+        setError(result.error ?? "Failed to generate embed URL")
       }
     } catch (err) {
       setError("Failed to generate embed URL. Please check your inputs and try again.")
